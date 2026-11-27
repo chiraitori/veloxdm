@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "VeloxDM Integration",
+  "version": "1.4.0",
+  "description": "Cross-browser integration module for VeloxDM (Chrome, Edge, Brave, Opera, Vivaldi, Chromium)",
+  "icons": {
+    "16": "images/icon16.png",
+    "32": "images/icon32.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VeloxDM Integration",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "32": "images/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page_hook.js", "captured.html"],
+      "matches": ["*://*/*"],
+      "use_dynamic_url": false
+    }
+  ],
+  "permissions": [
+    "downloads",
+    "contextMenus",
+    "cookies",
+    "webRequest",
+    "webNavigation",
+    "tabs",
+    "scripting",
+    "storage",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "minimum_chrome_version": "109.0"
+}

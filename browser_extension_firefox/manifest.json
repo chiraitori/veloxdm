@@ -1,0 +1,53 @@
+{
+  "manifest_version": 2,
+  "name": "VeloxDM Integration",
+  "version": "1.4.0",
+  "description": "Mozilla Firefox & LibreWolf integration module for VeloxDM (blocking intercept, media capture, Native Messaging)",
+  "icons": {
+    "16": "images/icon16.png",
+    "32": "images/icon32.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "VeloxDM Integration",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "32": "images/icon32.png"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    "page_hook.js",
+    "captured.html"
+  ],
+  "permissions": [
+    "<all_urls>",
+    "downloads",
+    "contextMenus",
+    "cookies",
+    "webRequest",
+    "webRequestBlocking",
+    "webNavigation",
+    "tabs",
+    "storage",
+    "nativeMessaging"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "veloxdm@cleanroom.local",
+      "strict_min_version": "91.0"
+    }
+  }
+}

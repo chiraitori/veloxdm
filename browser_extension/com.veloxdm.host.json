@@ -1,0 +1,9 @@
+{
+  "name": "com.veloxdm.host",
+  "description": "VeloxDM Manifest V3 Native Messaging Host",
+  "path": "velox.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://replace-with-your-unpacked-extension-id/"
+  ]
+}

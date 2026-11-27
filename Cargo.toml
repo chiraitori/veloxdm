@@ -1,0 +1,57 @@
+[package]
+name = "velox_dm"
+version = "0.2.0"
+edition = "2024"
+description = "Clean-room high-performance multi-segment download manager with native gpui.rs GPU UI"
+
+[lib]
+name = "velox_dm"
+path = "src/lib.rs"
+
+[[bin]]
+name = "velox"
+path = "src/main.rs"
+
+[build-dependencies]
+embed-resource = "3.0"
+
+[dependencies]
+aes = "0.8"
+anyhow = "1"
+arboard = "3.7"
+axum = { version = "0.8", features = ["ws"] }
+base64 = "0.22"
+bytes = "1"
+cbc = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+crc32fast = "1.5"
+futures-util = "0.3"
+gpui-kit = "0.11"
+hex = "0.4"
+md-5 = "0.10"
+quick-xml = "0.37"
+regex = "1"
+reqwest = { version = "0.12", features = ["stream", "gzip", "brotli", "deflate", "zstd", "cookies", "socks", "json"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }

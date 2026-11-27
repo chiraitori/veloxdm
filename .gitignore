@@ -1,0 +1,10 @@
+/target/
+*.xpi
+*.db
+*.db-wal
+*.db-shm
+*.part
+*.velox.*
+*.log
+.DS_Store
+Thumbs.db

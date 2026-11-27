@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VeloxDM Integration</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 380px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.35;
+      overflow-x: hidden;
+    }
+    .wrap { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 9px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+    .brand img { width: 24px; height: 24px; border-radius: 4px; flex-shrink: 0; display: block; }
+    .brand-text { min-width: 0; flex: 1; }
+    .title { font-weight: 700; font-size: 13.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub { font-size: 11px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pill {
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.1;
+    }
+    .pill.ok { background: #dcfce7; color: #15803d; }
+    .pill.down { background: #fee2e2; color: #b91c1c; }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      cursor: pointer;
+      user-select: none;
+      font-size: 12px;
+      color: #1e293b;
+    }
+    .toggle-row input[type="checkbox"] {
+      margin: 0;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .section-lbl { color: #475569; font-size: 11px; font-weight: 600; letter-spacing: 0.01em; }
+    .stream-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .stream-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .stream-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .stream-title-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .stream-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+    .stream-badge.audio { background: #ccfbf1; color: #0f766e; }
+    .stream-badge.manifest { background: #fae8ff; color: #86198f; }
+    .stream-label {
+      font-weight: 600;
+      font-size: 11.5px;
+      color: #0f172a;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .stream-url {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 10.5px;
+      color: #64748b;
+    }
+    .empty-msg {
+      padding: 12px 8px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 5px;
+      color: #64748b;
+      font-size: 11.5px;
+      text-align: center;
+    }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 11px;
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #1d4ed8;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 11.5px;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    button.sec {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    button.sec:hover { background: #f1f5f9; }
+    button:hover { filter: brightness(0.96); }
+    button:disabled { opacity: 0.6; cursor: default; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="brand">
+        <img src="images/icon32.png" alt="" />
+        <div class="brand-text">
+          <div class="title">VeloxDM Integration</div>
+          <div id="browser-tag" class="sub">Universal Browser Companion</div>
+        </div>
+      </div>
+      <span id="daemon-status" class="pill">Checking...</span>
+    </div>
+
+    <label class="toggle-row">
+      <input type="checkbox" id="chk-intercept" />
+      <span>Auto-capture browser downloads</span>
+    </label>
+
+    <div class="actions">
+      <button class="sec" id="btn-scan" type="button">Scan Page Media</button>
+      <button class="sec" id="btn-grab" type="button">Grab Page Links</button>
+    </div>
+
+    <div class="section-lbl">Detected streams &amp; media on this tab</div>
+    <div class="stream-list" id="stream-list">
+      <div class="empty-msg">No media streams detected yet.</div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

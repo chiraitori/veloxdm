@@ -1,0 +1,9 @@
+{
+  "name": "com.veloxdm.host",
+  "description": "VeloxDM Firefox Native Messaging Host",
+  "path": "velox.exe",
+  "type": "stdio",
+  "allowed_extensions": [
+    "veloxdm@cleanroom.local"
+  ]
+}
